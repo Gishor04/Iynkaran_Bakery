@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="rbg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FAF3E8"/>
+      <stop offset="100%" stop-color="#E8D7C0"/>
+    </radialGradient>
+    <linearGradient id="ruskCrust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8823A"/>
+      <stop offset="100%" stop-color="#8C511B"/>
+    </linearGradient>
+    <linearGradient id="ruskCrumb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6D79E"/>
+      <stop offset="100%" stop-color="#DFA961"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#rbg)"/>
+  <ellipse cx="200" cy="312" rx="145" ry="34" fill="#D2BE9F"/>
+  <ellipse cx="200" cy="304" rx="136" ry="29" fill="#9E6A3A" stroke="#7A4C23" stroke-width="3"/>
+  <!-- Back toasted milk rusk slice -->
+  <g transform="translate(88,125) rotate(-12)">
+    <rect x="0" y="0" width="120" height="145" rx="22" fill="url(#ruskCrust)"/>
+    <rect x="9" y="9" width="102" height="127" rx="16" fill="url(#ruskCrumb)"/>
+    <circle cx="38" cy="45" r="5" fill="#C98D46" opacity="0.5"/>
+    <circle cx="72" cy="70" r="6" fill="#C98D46" opacity="0.45"/>
+    <circle cx="48" cy="100" r="4" fill="#C98D46" opacity="0.5"/>
+  </g>
+  <!-- Middle toasted milk rusk slice -->
+  <g transform="translate(148,132) rotate(4)">
+    <rect x="0" y="0" width="122" height="148" rx="22" fill="url(#ruskCrust)"/>
+    <rect x="9" y="9" width="104" height="130" rx="16" fill="url(#ruskCrumb)"/>
+    <circle cx="42" cy="48" r="5" fill="#C98D46" opacity="0.5"/>
+    <circle cx="76" cy="82" r="6" fill="#C98D46" opacity="0.45"/>
+    <circle cx="52" cy="112" r="5" fill="#C98D46" opacity="0.5"/>
+  </g>
+  <!-- Front toasted milk rusk slice -->
+  <g transform="translate(202,155) rotate(14)">
+    <rect x="0" y="0" width="118" height="142" rx="22" fill="url(#ruskCrust)"/>
+    <rect x="9" y="9" width="100" height="124" rx="16" fill="url(#ruskCrumb)"/>
+    <circle cx="44" cy="46" r="5" fill="#C98D46" opacity="0.5"/>
+    <circle cx="68" cy="78" r="6" fill="#C98D46" opacity="0.45"/>
+    <circle cx="40" cy="102" r="4" fill="#C98D46" opacity="0.5"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "name": "inkaran-bakery-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Inkaran Bakery POS, Sales Analytics, and Dot-Matrix Billing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.10.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "^0.18.5"
+  }
+}

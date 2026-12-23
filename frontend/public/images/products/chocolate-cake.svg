@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FAF3E8"/>
+      <stop offset="100%" stop-color="#E7D8C3"/>
+    </radialGradient>
+    <linearGradient id="cakeBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5C3322"/>
+      <stop offset="100%" stop-color="#361A10"/>
+    </linearGradient>
+    <linearGradient id="ganache" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D150C"/>
+      <stop offset="100%" stop-color="#4A2416"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="318" rx="135" ry="26" fill="#C9B49A"/>
+  <ellipse cx="200" cy="310" rx="125" ry="22" fill="#FFFDF9" stroke="#D5C2AA" stroke-width="3"/>
+  <rect x="188" y="310" width="24" height="32" rx="6" fill="#EFE4D5"/>
+  <ellipse cx="200" cy="346" rx="58" ry="12" fill="#E3D4BF"/>
+  <path d="M98 185 L98 286 C98 302 302 302 302 286 L302 185 Z" fill="url(#cakeBody)"/>
+  <ellipse cx="200" cy="185" rx="102" ry="26" fill="#462215"/>
+  <path d="M98 185 C98 205 122 200 128 228 C132 246 146 244 150 220 C156 196 176 205 182 238 C186 258 200 256 205 224 C210 198 230 202 238 232 C244 252 258 248 262 218 C268 196 286 205 292 226 C296 238 302 230 302 212 L302 185 Z" fill="url(#ganache)"/>
+  <ellipse cx="200" cy="182" rx="102" ry="24" fill="#3B1B10"/>
+  <circle cx="152" cy="176" r="14" fill="#6F3C28"/>
+  <circle cx="200" cy="172" r="16" fill="#7D442D"/>
+  <circle cx="248" cy="176" r="14" fill="#6F3C28"/>
+  <circle cx="200" cy="154" r="11" fill="#A62C37"/>
+  <path d="M200 144 C205 130 218 125 224 132" stroke="#4D6B3C" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
