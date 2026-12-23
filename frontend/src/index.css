@@ -453,62 +453,86 @@ textarea {
 }
 
 .dot-matrix-paper.roll-42 {
-  width: 320px;
-}
-
-.dot-matrix-paper.tractor-80 {
-  width: 550px;
-  font-size: 12px;
+  width: 316px;
 }
 
 @media print {
   @page {
-    margin: 4mm;
+    size: 76mm auto;
+    margin: 2mm 2mm 4mm 2mm;
   }
 
-  body * {
-    visibility: hidden !important;
-  }
-
-  #dot-matrix-print-root,
-  #dot-matrix-print-root * {
-    visibility: visible !important;
-  }
-
-  #dot-matrix-print-root {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: auto;
+  html,
+  body,
+  #root {
+    width: 72mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
     background: #ffffff !important;
     color: #000000 !important;
+  }
+
+  .app-shell,
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt-modal-backdrop,
+  .receipt-modal-card,
+  .receipt-scroll-area {
+    position: static !important;
+    display: block !important;
+    width: 72mm !important;
+    max-width: 72mm !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
     border: none !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
-  .dot-matrix-paper {
+  #dot-matrix-print-root {
+    width: 70mm !important;
+    max-width: 70mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  .dot-matrix-paper,
+  .dot-matrix-paper.roll-42 {
+    width: 70mm !important;
+    max-width: 70mm !important;
     border: none !important;
     padding: 0 !important;
     margin: 0 !important;
     color: #000000 !important;
+    font-family: 'Courier New', Consolas, monospace !important;
+    font-size: 9.8px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
   }
 
-  .dot-matrix-paper.roll-42 {
-    width: 316px !important;
-    font-size: 12.2px !important;
-  }
-
-  .dot-matrix-paper.tractor-80 {
-    width: 540px !important;
-    font-size: 12px !important;
+  .bill-logo-header {
+    padding-bottom: 4px !important;
+    margin-bottom: 4px !important;
   }
 
   .bill-logo-img {
     width: 100% !important;
+    max-width: 68mm !important;
     height: auto !important;
     object-fit: contain !important;
-    filter: grayscale(100%) contrast(135%);
+    filter: grayscale(100%) contrast(150%);
   }
 }

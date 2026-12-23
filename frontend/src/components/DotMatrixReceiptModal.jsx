@@ -1,17 +1,16 @@
 import { useState } from 'react';
-import { Printer, Download, Copy, Check, X, ArrowRight } from 'lucide-react';
+import { Printer, Download, Copy, Check, ArrowRight } from 'lucide-react';
 import {
   buildDotMatrixReceiptText,
   downloadDotMatrixTextFile,
 } from '../utils/dotMatrixPrint';
 
 export default function DotMatrixReceiptModal({ bill, onClose }) {
-  const [mode, setMode] = useState('42'); // '42' (76mm roll) or '80' (80-col tractor feed)
   const [copied, setCopied] = useState(false);
 
   if (!bill) return null;
 
-  const receiptText = buildDotMatrixReceiptText(bill, mode);
+  const receiptText = buildDotMatrixReceiptText(bill);
 
   const handleCopy = async () => {
     try {
@@ -29,6 +28,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
 
   return (
     <div
+      className="receipt-modal-backdrop"
       style={{
         position: 'fixed',
         inset: 0,
@@ -42,9 +42,9 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
       onClick={onClose}
     >
       <div
-        className="card"
+        className="card receipt-modal-card"
         style={{
-          maxWidth: '760px',
+          maxWidth: '520px',
           width: '100%',
           maxHeight: '92vh',
           display: 'flex',
@@ -55,6 +55,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
       >
         {/* Header Controls */}
         <div
+          className="no-print"
           style={{
             padding: '14px 18px',
             borderBottom: '1px solid var(--border)',
@@ -68,10 +69,10 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
         >
           <div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem' }}>
-              Dot-Matrix Bill Preview — {bill.invoiceNumber}
+              Bill Receipt Preview — {bill.invoiceNumber}
             </h2>
             <div style={{ fontSize: '0.78rem', color: 'var(--espresso-muted)' }}>
-              Monospace solid-ink layout for Epson TM-U220 / LX-310 / LQ-310 dot-matrix printers
+              76mm thermal receipt layout formatted for Xprinter XP-80T
             </div>
           </div>
 
@@ -82,6 +83,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
 
         {/* Paper Format Toolbar */}
         <div
+          className="no-print"
           style={{
             padding: '10px 18px',
             borderBottom: '1px solid var(--border)',
@@ -94,22 +96,12 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>Paper Width:</span>
-            <button
-              type="button"
-              className={mode === '42' ? 'btn-primary' : 'btn-secondary'}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
-              onClick={() => setMode('42')}
+            <span
+              className="btn-primary"
+              style={{ padding: '6px 12px', fontSize: '0.8rem', cursor: 'default' }}
             >
               76mm Roll (42 Col)
-            </button>
-            <button
-              type="button"
-              className={mode === '80' ? 'btn-primary' : 'btn-secondary'}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
-              onClick={() => setMode('80')}
-            >
-              Tractor Feed (80 Col)
-            </button>
+            </span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -126,7 +118,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
               type="button"
               className="btn-secondary"
               style={{ padding: '7px 12px', fontSize: '0.82rem' }}
-              onClick={() => downloadDotMatrixTextFile(bill, mode)}
+              onClick={() => downloadDotMatrixTextFile(bill)}
             >
               <Download size={14} />
               .TXT
@@ -143,8 +135,9 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
           </div>
         </div>
 
-        {/* Printable Dot-Matrix Paper Area */}
+        {/* Printable 76mm Thermal Receipt Area */}
         <div
+          className="receipt-scroll-area"
           style={{
             padding: '20px',
             overflowY: 'auto',
@@ -152,7 +145,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
           }}
         >
           <div id="dot-matrix-print-root">
-            <div className={`dot-matrix-paper ${mode === '80' ? 'tractor-80' : 'roll-42'}`}>
+            <div className="dot-matrix-paper roll-42">
               <div className="bill-logo-header">
                 <img
                   src="/images/bakery-banner.jpg"

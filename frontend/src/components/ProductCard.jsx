@@ -45,7 +45,7 @@ export default function ProductCard({ product, onAdd, cartQty = 0 }) {
           position: 'relative',
           width: '100%',
           height: '136px',
-          backgroundColor: 'var(--linen)',
+          backgroundColor: '#FAF7F2',
           overflow: 'hidden',
         }}
       >

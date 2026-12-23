@@ -74,35 +74,113 @@ function normalizeCategory(raw) {
 
 function guessImageForProduct(name, category) {
   const n = String(name || '').toLowerCase();
+  if (n.includes('rusk')) return '/images/products/rusk-real.jpg';
   if (n.includes('roast')) return '/images/products/roast-paan.jpg';
   if (n.includes('bread') || n.includes('paan')) return '/images/products/bread.jpg';
-  if (n.includes('cream')) return '/images/products/cream-bun.jpg';
+  if (n.includes('astra') || n.includes('margarine')) return '/images/products/astra-real.jpg';
+  if (n.includes('jam') && !n.includes('bun')) {
+    if (n.includes('cup')) return '/images/products/jam-cup.jpg';
+    if (n.includes('pineapple')) return '/images/products/pineapple-jam.jpg';
+    if (n.includes('strawberry')) return '/images/products/strawberry-jam.jpg';
+    if (n.includes('woodapple')) return '/images/products/woodapple-jam.jpg';
+    return '/images/products/kist-exotic-jam.jpg';
+  }
   if (n.includes('jam')) return '/images/products/jam-bun.jpg';
-  if (n.includes('fish')) return '/images/products/fish-bun.jpg';
+  if (n.includes('ice cream')) {
+    if (n.includes('cone')) {
+      return n.includes('vanilla') ? '/images/products/ice-cream-cone-vanilla.jpg' : '/images/products/ice-cream-cone-chocolate.jpg';
+    }
+    if (n.includes('cup')) {
+      if (n.includes('chocolate')) return '/images/products/ice-cream-cup-chocolate.jpg';
+      if (n.includes('fruit') || n.includes('cadju')) return '/images/products/ice-cream-cup-fruitnut.jpg';
+      return '/images/products/ice-cream-cup-vanilla.jpg';
+    }
+    return '/images/products/ice-cream-vanilla-eh.jpg';
+  }
+  if (n.includes('cream soda')) return '/images/products/cream-soda-real.jpg';
+  if (n.includes('cream')) return '/images/products/cream-bun.jpg';
+  if (n.includes('fish') || n.includes('curry bun')) return '/images/products/fish-bun.jpg';
+  if (n.includes('swiss roll')) {
+    return n.includes('chocolate') ? '/images/products/chocolate-cake.jpg' : '/images/products/cbl-layer-cake.jpg';
+  }
+  if (n.includes('rollo')) return '/images/products/cbl-swiss-roll.jpg';
   if (n.includes('roll')) return '/images/products/chicken-roll.jpg';
   if (n.includes('samosa')) return '/images/products/samosa.jpg';
-  if (n.includes('puff')) return '/images/products/egg-puff.jpg';
-  if (n.includes('croissant')) return '/images/products/pastries.jpg';
-  if (n.includes('red velvet')) return '/images/products/celebration-cake.jpg';
-  if (n.includes('birthday') || n.includes('ribbon')) return '/images/products/birthday-cake.jpg';
-  if (n.includes('butter cake')) return '/images/products/butter-cake-slice.jpg';
+  if (n.includes('cassava') || n.includes('corn chips')) return '/images/products/cassava-chips-real.jpg';
+  if (n.includes('puff') || n.includes('shilkat')) return '/images/products/egg-puff.jpg';
+  if (n.includes('croissant') || n.includes('pastry')) return '/images/products/pastries.jpg';
+  if (n.includes('soan papdi') || n.includes('laddu')) return '/images/products/soan-papdi-real.jpg';
+  if (n.includes('pakkoda')) return '/images/products/pakkoda-real.jpg';
+  if (n.includes('murukku')) return '/images/products/murukku-real.jpg';
+  if (n.includes('mixture')) return '/images/products/mixture-real.jpg';
+  if (n.includes('peanut')) return '/images/products/peanuts-snack-real.jpg';
+  if (n.includes('maggi') || n.includes('noodle')) {
+    return n.includes('chicken') ? '/images/products/maggi-chicken.jpg' : '/images/products/maggi-curry.jpg';
+  }
+  if (n.includes('chokobix')) return '/images/products/ritzbury-chokobix.jpg';
+  if (n.includes('ritzbury') && n.includes('cashew bar')) return '/images/products/ritzbury-cashew-bar.jpg';
+  if (n.includes('ritzbury') && n.includes('cashew')) return '/images/products/ritzbury-cashew.jpg';
+  if (n.includes('ritzbury') && n.includes('peanut')) return '/images/products/ritzbury-peanut.jpg';
+  if (n.includes('ritzbury') && n.includes('milk')) return '/images/products/ritzbury-milk.jpg';
+  if (n.includes('bubbles')) return '/images/products/ritzbury-bubbles.jpg';
+  if (n.includes('finger')) return '/images/products/ritzbury-fingers.jpg';
+  if (n.includes('chunky')) return '/images/products/ritzbury-chunky.jpg';
+  if (n.includes('pebbles')) return '/images/products/ritzbury-pebbles.jpg';
+  if (n.includes('uno white')) return '/images/products/ritzbury-uno-white.jpg';
+  if (n.includes('choco-mo')) return '/images/products/ritzbury-chocola.jpg';
+  if (n.includes('yoghurt')) return '/images/products/chello-yogurt.jpg';
+  if (n.includes('nectar')) {
+    if (n.includes('smak') && n.includes('mango')) return '/images/products/smak-mango-real.jpg';
+    if (n.includes('smak') && n.includes('woodapple')) return '/images/products/smak-woodapple-real.jpg';
+    if (n.includes('mango')) return '/images/products/mango-nectar.jpg';
+    if (n.includes('woodapple')) return '/images/products/woodapple-nectar.jpg';
+    if (n.includes('aloe')) return '/images/products/aloe-vera-real.jpg';
+    return '/images/products/mixfruit-nectar.jpg';
+  }
+  if (n.includes('pepsi')) return '/images/products/pepsi-real.jpg';
+  if (n.includes('mirinda')) return '/images/products/mirinda-real.jpg';
+  if (n.includes('7up')) return '/images/products/7up-real.jpg';
+  if (n.includes('sting')) return '/images/products/sting-real.jpg';
+  if (n.includes('ginger beer')) return '/images/products/ginger-beer-real.jpg';
+  if (n.includes('zingo')) return '/images/products/zingo-real.jpg';
+  if (n.includes('nestomalt')) {
+    if (n.includes('tin')) return '/images/products/nestomalt-tin.jpg';
+    if (n.includes('sachet')) return '/images/products/nestomalt-sachet.jpg';
+    return '/images/products/nestomalt-pack.jpg';
+  }
+  if (n.includes('milo')) {
+    return n.includes('uht') ? '/images/products/milo-uht.jpg' : '/images/products/milo-pack.jpg';
+  }
+  if (n.includes('nangrow')) return '/images/products/nangrow-can.jpg';
+  if (n.includes('nestea')) return '/images/products/nestea-pack.jpg';
+  if (n.includes('nescafe') && n.includes('3in1')) return '/images/products/nescafe-3in1.jpg';
+  if (n.includes('tea') || n.includes('kahata')) return '/images/products/tea-pack-real.jpg';
+  if (n.includes('ginger biscuit')) return '/images/products/ginger-biscuit-real.jpg';
+  if (n.includes('red velvet') || n.includes('veg cake') || n.includes('fruit cake')) {
+    return '/images/products/celebration-cake.jpg';
+  }
+  if (n.includes('birthday') || n.includes('ribbon') || n.includes('egg cake')) {
+    return '/images/products/birthday-cake.jpg';
+  }
+  if (n.includes('butter cake') || n.includes('butter piece') || n.includes('adai') || n.includes('sponge')) {
+    return '/images/products/butter-cake-slice.jpg';
+  }
   if (n.includes('muffin')) return '/images/products/chocolate-muffin.jpg';
   if (n.includes('chocolate') && n.includes('cake')) return '/images/products/chocolate-cake.jpg';
-  if (n.includes('shortbread')) return '/images/products/shortbread.jpg';
-  if (n.includes('rusk')) return '/images/products/milk-rusk.svg';
-  if (n.includes('cookie')) return '/images/products/cookies.svg';
-  if (n.includes('coffee')) return '/images/products/iced-coffee.jpg';
-  if (n.includes('tea')) return '/images/products/milk-tea.jpg';
+  if (n.includes('shortbread') || n.includes('cookie') || n.includes('biscuit')) {
+    return '/images/products/shortbread.jpg';
+  }
+  if (n.includes('coffee') || n.includes('nescafe')) return '/images/products/iced-coffee.jpg';
 
   switch (category) {
     case 'Cakes':
       return '/images/products/chocolate-cake.jpg';
     case 'Pastries & Savories':
-      return '/images/products/pastries.jpg';
+      return '/images/products/savories.jpg';
     case 'Cookies & Biscuits':
-      return '/images/products/cookies.svg';
+      return '/images/products/shortbread.jpg';
     case 'Beverages':
-      return '/images/products/milk-tea.jpg';
+      return '/images/products/beverages.jpg';
     default:
       return '/images/products/buns.jpg';
   }
