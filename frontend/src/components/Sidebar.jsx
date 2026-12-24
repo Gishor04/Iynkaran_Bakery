@@ -393,6 +393,52 @@ export default function Sidebar({
             {!collapsed && <span>{t('switchLogout')}</span>}
           </button>
         </div>
+
+        {/* Powered By Footer */}
+        {!collapsed && (
+          <div
+            style={{
+              paddingTop: '8px',
+              marginTop: '2px',
+              borderTop: '1px solid rgba(191, 219, 254, 0.16)',
+              textAlign: 'center',
+              lineHeight: 1.3,
+            }}
+          >
+            <div
+              style={{
+                fontSize: '0.6rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: 'rgba(191, 219, 254, 0.65)',
+                fontWeight: 600,
+              }}
+            >
+              Powered by
+            </div>
+            <div
+              style={{
+                fontSize: '0.72rem',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                color: '#FFFFFF',
+                marginTop: '1px',
+              }}
+            >
+              AVENTRIX SOLUTIONS
+            </div>
+            <div
+              style={{
+                fontSize: '0.63rem',
+                fontWeight: 500,
+                color: '#93C5FD',
+                marginTop: '2px',
+              }}
+            >
+              Innovate • Develop • Transform.
+            </div>
+          </div>
+        )}
       </div>
     </aside>
   );

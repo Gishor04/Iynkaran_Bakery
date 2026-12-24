@@ -32,45 +32,6 @@ export default function TopBar({
         </div>
       </div>
 
-      {/* Powered By Company Branding */}
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
-          padding: '5px 14px',
-          borderRadius: '10px',
-          background: 'linear-gradient(135deg, #F1F5FA 0%, #E6EEF8 100%)',
-          border: '1px solid var(--border)',
-          lineHeight: 1.25,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.73rem' }}>
-          <span style={{ color: 'var(--espresso-muted)', fontWeight: 600 }}>Powered by</span>
-          <span
-            style={{
-              color: 'var(--burgundy)',
-              fontWeight: 800,
-              letterSpacing: '0.04em',
-            }}
-          >
-            AVENTRIX SOLUTIONS
-          </span>
-        </div>
-        <div
-          style={{
-            fontSize: '0.68rem',
-            fontWeight: 600,
-            color: 'var(--caramel-hover)',
-            letterSpacing: '0.02em',
-            marginTop: '2px',
-          }}
-        >
-          Innovate • Develop • Transform.
-        </div>
-      </div>
-
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
         {/* English / Tamil Translator Switcher */}
         <div
