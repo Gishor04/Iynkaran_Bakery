@@ -398,31 +398,33 @@ export default function Sidebar({
         {!collapsed && (
           <div
             style={{
-              paddingTop: '8px',
-              marginTop: '2px',
-              borderTop: '1px solid rgba(191, 219, 254, 0.16)',
               textAlign: 'center',
-              lineHeight: 1.3,
+              color: '#FFFFFF',
+              opacity: 0.9,
+              paddingTop: '4px',
+              lineHeight: 1.35,
+              userSelect: 'none',
             }}
           >
             <div
               style={{
-                fontSize: '0.6rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'rgba(191, 219, 254, 0.65)',
+                fontSize: '0.54rem',
                 fontWeight: 600,
+                color: '#BFDBFE',
+                opacity: 0.78,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
               }}
             >
-              Powered by
+              POWERED BY
             </div>
             <div
               style={{
-                fontSize: '0.72rem',
+                fontSize: '0.68rem',
                 fontWeight: 800,
-                letterSpacing: '0.04em',
                 color: '#FFFFFF',
-                marginTop: '1px',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
               }}
             >
               AVENTRIX SOLUTIONS
@@ -435,7 +437,7 @@ export default function Sidebar({
                 marginTop: '2px',
               }}
             >
-              Innovate • Develop • Transform.
+            
             </div>
           </div>
         )}

@@ -32,7 +32,7 @@ function moneyNum(val) {
  * Generates plain-text monospace receipt formatted for 76mm / 80mm thermal roll
  * printers (42 columns, e.g. Xprinter XP-80T).
  */
-export function buildDotMatrixReceiptText(bill) {
+export function buildDotMatrixReceiptText(bill, { includeFooter = true } = {}) {
   const width = 42;
   const eq = '='.repeat(width);
   const dash = '-'.repeat(width);
@@ -91,7 +91,10 @@ export function buildDotMatrixReceiptText(bill) {
   lines.push(centerLine('Thank You for Visiting Inkaran Bakery!', width));
   lines.push(centerLine('Freshly Baked Daily - Come Again!', width));
   lines.push(eq);
-  lines.push('');
+  if (includeFooter) {
+    lines.push(centerLine('POWERED BY AVENTRIX SOLUTIONS', width));
+    lines.push('');
+  }
 
   return lines.join('\n');
 }

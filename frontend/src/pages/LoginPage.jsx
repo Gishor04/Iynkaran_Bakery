@@ -53,9 +53,11 @@ export default function LoginPage({ onLoginSuccess }) {
         background:
           'linear-gradient(125deg, #09152E 0%, #12264D 42%, #E6EEF8 42.2%, #F8FAFC 100%)',
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '24px',
+        gap: '16px',
+        padding: '24px 24px 12px',
       }}
     >
       {/* Subtle Full-Bleed Artisan Bakery Photo Texture */}
@@ -137,6 +139,7 @@ export default function LoginPage({ onLoginSuccess }) {
           zIndex: 1,
           maxWidth: '960px',
           width: '100%',
+          margin: 'auto 0',
           overflow: 'hidden',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -227,9 +230,9 @@ export default function LoginPage({ onLoginSuccess }) {
           >
             <strong>Role Protection:</strong> Cashier (User) can bill & print receipts; only{' '}
             <strong style={{ color: '#BFDBFE' }}>Admin</strong> can view Sales Reports & change prices.
-            <div style={{ marginTop: '8px', fontSize: '0.74rem', color: '#DBEAFE' }}>
+            {/* <div style={{ marginTop: '8px', fontSize: '0.74rem', color: '#DBEAFE' }}>
               Powered by <strong>AVENTRIX SOLUTIONS</strong> • Innovate • Develop • Transform.
-            </div>
+            </div> */}
           </div>
         </div>
 
@@ -379,6 +382,28 @@ export default function LoginPage({ onLoginSuccess }) {
           </form>
         </div>
       </div>
+
+      {/* Bottom Branding Footer */}
+      <footer
+        style={{
+          position: 'relative',
+          zIndex: 1,
+          paddingTop: '4px',
+          fontSize: '0.78rem',
+          fontWeight: 600,
+          color: '#09152E',
+          opacity: 0.88,
+          letterSpacing: '0.1em',
+          textTransform: 'uppercase',
+          textAlign: 'center',
+          userSelect: 'none',
+        }}
+      >
+        <span style={{ opacity: 0.72, fontSize: '0.72rem' }}>POWERED BY</span>{' '}
+        <span style={{ fontWeight: 800, color: '#09152E', fontSize: '0.84rem', letterSpacing: '0.14em' }}>
+          AVENTRIX SOLUTIONS
+        </span>
+      </footer>
     </div>
   );
 }

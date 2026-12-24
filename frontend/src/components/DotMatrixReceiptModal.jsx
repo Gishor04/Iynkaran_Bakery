@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Printer, Download, Copy, Check, ArrowRight } from 'lucide-react';
+import { Printer, Download, Copy, Check, ArrowRight, X } from 'lucide-react';
 import {
   buildDotMatrixReceiptText,
   downloadDotMatrixTextFile,
@@ -10,11 +10,12 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
 
   if (!bill) return null;
 
-  const receiptText = buildDotMatrixReceiptText(bill);
+  const receiptText = buildDotMatrixReceiptText(bill, { includeFooter: false });
+  const rawReceiptText = buildDotMatrixReceiptText(bill, { includeFooter: true });
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(receiptText);
+      await navigator.clipboard.writeText(rawReceiptText);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -61,24 +62,34 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
             borderBottom: '1px solid var(--border)',
             backgroundColor: 'var(--linen-light)',
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-start',
             justifyContent: 'space-between',
-            flexWrap: 'wrap',
             gap: '10px',
           }}
         >
-          <div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem' }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', lineHeight: 1.25 }}>
               Bill Receipt Preview — {bill.invoiceNumber}
             </h2>
-            <div style={{ fontSize: '0.78rem', color: 'var(--espresso-muted)' }}>
+            <div style={{ fontSize: '0.78rem', color: 'var(--espresso-muted)', marginTop: '2px' }}>
               76mm thermal receipt layout formatted for Xprinter XP-80T
             </div>
           </div>
 
-          <button type="button" className="btn-burgundy" onClick={onClose}>
-            Next Customer Bill <ArrowRight size={15} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+            <button type="button" className="btn-burgundy" onClick={onClose}>
+              Next Customer Bill <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={onClose}
+              aria-label="Close"
+              title="Close"
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
 
         {/* Paper Format Toolbar */}
@@ -154,6 +165,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
                 />
               </div>
               <pre className="dot-matrix-pre">{receiptText}</pre>
+              <div className="bill-powered-by">POWERED BY AVENTRIX SOLUTIONS</div>
             </div>
           </div>
         </div>
