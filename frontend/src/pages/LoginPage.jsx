@@ -227,6 +227,9 @@ export default function LoginPage({ onLoginSuccess }) {
           >
             <strong>Role Protection:</strong> Cashier (User) can bill & print receipts; only{' '}
             <strong style={{ color: '#BFDBFE' }}>Admin</strong> can view Sales Reports & change prices.
+            <div style={{ marginTop: '8px', fontSize: '0.74rem', color: '#DBEAFE' }}>
+              Powered by <strong>AVENTRIX SOLUTIONS</strong> • Innovate • Develop • Transform.
+            </div>
           </div>
         </div>
 
