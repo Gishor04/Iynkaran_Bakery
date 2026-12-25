@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Minus,
   Plus,
@@ -7,9 +8,11 @@ import {
   PauseCircle,
   PlayCircle,
   Banknote,
+  Inbox,
 } from 'lucide-react';
 import { formatCurrency, formatCompactCurrency } from '../utils/formatters';
 import { useLanguage } from '../utils/i18n';
+import CashDrawerModal from './CashDrawerModal';
 
 export default function BillCartPanel({
   cart,
@@ -30,6 +33,7 @@ export default function BillCartPanel({
   onSubmitBill,
 }) {
   const { t } = useLanguage();
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const netTotal =
     Math.round(cart.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100) / 100;
   const hasEnteredCash = cashReceived !== '' && cashReceived !== null && cashReceived !== undefined;
@@ -296,9 +300,20 @@ export default function BillCartPanel({
           <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--espresso-muted)' }}>
             {t('cashReceivedLabel')}
           </span>
-          <span className="badge badge-success" style={{ fontSize: '0.72rem' }}>
-            <Banknote size={12} /> {t('cashOnly')}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <button
+              type="button"
+              className="btn-ghost"
+              style={{ padding: '2px 7px', fontSize: '0.7rem', border: '1px solid var(--border)' }}
+              onClick={() => setDrawerOpen(true)}
+              title="Cash Drawer Setup & Test"
+            >
+              <Inbox size={11} /> Drawer
+            </button>
+            <span className="badge badge-success" style={{ fontSize: '0.72rem' }}>
+              <Banknote size={12} /> {t('cashOnly')}
+            </span>
+          </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -442,6 +457,7 @@ export default function BillCartPanel({
           </button>
         )}
       </div>
+      <CashDrawerModal isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   );
 }

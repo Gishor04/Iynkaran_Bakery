@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Printer, Download, Copy, Check, ArrowRight, X } from 'lucide-react';
+import { Printer, Download, Copy, Check, ArrowRight, X, Inbox } from 'lucide-react';
 import {
   BAKERY_INFO,
   formatDateTime,
@@ -11,9 +11,12 @@ import {
   moneyNum,
   printThermalReceipt,
 } from '../utils/dotMatrixPrint';
+import { autoKickCashDrawer } from '../utils/cashDrawer';
+import CashDrawerModal from './CashDrawerModal';
 
 export default function DotMatrixReceiptModal({ bill, onClose }) {
   const [copied, setCopied] = useState(false);
+  const [drawerModalOpen, setDrawerModalOpen] = useState(false);
   const receiptRef = useRef(null);
 
   if (!bill) return null;
@@ -34,6 +37,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
   };
 
   const handlePrint = () => {
+    autoKickCashDrawer(bill?._id || bill?.invoiceNumber);
     printThermalReceipt(bill, receiptRef.current);
   };
 
@@ -126,7 +130,17 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ padding: '7px 10px', fontSize: '0.8rem' }}
+              onClick={() => setDrawerModalOpen(true)}
+              title="Configure / Test Cash Drawer"
+            >
+              <Inbox size={14} />
+              Drawer
+            </button>
             <button
               type="button"
               className="btn-secondary"
@@ -315,6 +329,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
           </div>
         </div>
       </div>
+      <CashDrawerModal isOpen={drawerModalOpen} onClose={() => setDrawerModalOpen(false)} />
     </div>
   );
 }

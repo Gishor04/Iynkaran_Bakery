@@ -4,6 +4,7 @@ import ProductCard from '../components/ProductCard';
 import BillCartPanel from '../components/BillCartPanel';
 import { api } from '../services/api';
 import { useLanguage } from '../utils/i18n';
+import { autoKickCashDrawer } from '../utils/cashDrawer';
 
 const CATEGORIES = [
   'All',
@@ -207,6 +208,7 @@ export default function PosBillingPage({ products, onBillCreated, onShowReceipt 
       };
 
       const createdBill = await api.createBill(payload);
+      autoKickCashDrawer(createdBill?._id || createdBill?.invoiceNumber);
       handleClearCart();
       setLastCompletedBill(createdBill);
       setStatusNotice(
