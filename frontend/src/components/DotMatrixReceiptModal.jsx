@@ -3,6 +3,7 @@ import { Printer, Download, Copy, Check, ArrowRight, X } from 'lucide-react';
 import {
   buildDotMatrixReceiptText,
   downloadDotMatrixTextFile,
+  printThermalReceipt,
 } from '../utils/dotMatrixPrint';
 
 export default function DotMatrixReceiptModal({ bill, onClose }) {
@@ -24,7 +25,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
   };
 
   const handlePrint = () => {
-    window.print();
+    printThermalReceipt(bill);
   };
 
   return (
@@ -144,6 +145,21 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
               Print Bill
             </button>
           </div>
+        </div>
+
+        {/* Xprinter XP-80T Driver Tip */}
+        <div
+          className="no-print"
+          style={{
+            padding: '7px 18px',
+            backgroundColor: '#FEF3C7',
+            borderBottom: '1px solid var(--border)',
+            fontSize: '0.75rem',
+            color: '#92400E',
+            fontWeight: 600,
+          }}
+        >
+          XP-80T Print Tip: If Chrome preview looks thin/tall, click <strong>More settings</strong> → Paper size → choose <strong>80(72.1) x 297 mm</strong> (not 3276 mm) and Margins: <strong>None</strong>.
         </div>
 
         {/* Printable 76mm Thermal Receipt Area */}

@@ -489,8 +489,8 @@ textarea {
 
 @media print {
   @page {
-    size: 76mm auto;
-    margin: 2mm 2mm 4mm 2mm;
+    size: 80mm 210mm;
+    margin: 2mm 4mm 4mm 4mm;
   }
 
   html,
