@@ -4,7 +4,7 @@ export const BAKERY_INFO = {
   regNo: 'VE/BR/REV/504',
   tamilAddress: 'பருத்தித்துறை வீதி, கோப்பாய் சந்தி',
   englishAddress: 'Point Pedro Road, Kopay Junction',
-  phone: '0779352917',
+  phone: '0779352917 / 0778994821',
 };
 
 export function formatCurrency(amount) {

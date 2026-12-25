@@ -131,7 +131,19 @@ export default function BillHistoryPage({ onShowReceipt }) {
             label: 'Payment',
             render: (row) => <span className="badge badge-linen">{row.paymentMethod}</span>,
           },
-          { key: 'netTotal', label: 'Net Total', type: 'currency', align: 'right' },
+          {
+            key: 'netTotal',
+            label: 'Total / Paid / Change',
+            align: 'right',
+            render: (row) => (
+              <div style={{ textAlign: 'right' }}>
+                <strong>{formatCurrency(row.netTotal)}</strong>
+                <div style={{ fontSize: '0.73rem', color: 'var(--espresso-muted)' }}>
+                  Cash: {formatCurrency(row.cashReceived ?? row.netTotal)} | Bal: {formatCurrency(row.balance || 0)}
+                </div>
+              </div>
+            ),
+          },
           {
             key: 'actions',
             label: 'Reprint',
@@ -143,7 +155,7 @@ export default function BillHistoryPage({ onShowReceipt }) {
                 style={{ padding: '6px 11px', fontSize: '0.8rem' }}
                 onClick={() => onShowReceipt(row)}
               >
-                <Printer size={14} /> Dot-Matrix
+                <Printer size={14} /> Print Bill
               </button>
             ),
           },

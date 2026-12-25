@@ -32,8 +32,12 @@ export default function BillCartPanel({
   const { t } = useLanguage();
   const netTotal =
     Math.round(cart.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100) / 100;
-  const parsedCash = Number(cashReceived) || 0;
-  const balance = parsedCash > 0 ? Math.max(0, parsedCash - netTotal) : 0;
+  const hasEnteredCash = cashReceived !== '' && cashReceived !== null && cashReceived !== undefined;
+  const parsedCash = hasEnteredCash ? Number(cashReceived) || 0 : 0;
+  const effectiveCash = hasEnteredCash ? parsedCash : netTotal;
+  const isCashShort = cart.length > 0 && hasEnteredCash && parsedCash < netTotal;
+  const shortBy = isCashShort ? Math.round((netTotal - parsedCash) * 100) / 100 : 0;
+  const balance = cart.length > 0 ? Math.max(0, Math.round((effectiveCash - netTotal) * 100) / 100) : 0;
 
   return (
     <div
@@ -297,38 +301,48 @@ export default function BillCartPanel({
           </span>
         </div>
 
-        <div style={{ display: 'flex', gap: '6px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <input
             type="number"
             min="0"
             className="input-field"
-            style={{ padding: '7px 10px' }}
+            style={{ padding: '8px 10px', fontWeight: 700, fontSize: '0.96rem' }}
             placeholder={`${t('exact')} (${netTotal})`}
             value={cashReceived}
             onChange={(e) => setCashReceived(e.target.value)}
           />
-          {[500, 1000, 5000].map((note) => (
+          <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
             <button
-              key={note}
               type="button"
               className="btn-secondary"
-              style={{ padding: '6px 9px', fontSize: '0.74rem' }}
-              onClick={() => setCashReceived(String(note))}
+              style={{ padding: '5px 8px', fontSize: '0.73rem', fontWeight: 700 }}
+              onClick={() => setCashReceived(netTotal > 0 ? String(netTotal) : '')}
             >
-              {note}
+              {t('exact')}
             </button>
-          ))}
+            {[100, 200, 500, 1000, 2000, 5000].map((note) => (
+              <button
+                key={note}
+                type="button"
+                className="btn-secondary"
+                style={{ padding: '5px 8px', fontSize: '0.73rem', fontWeight: 700 }}
+                onClick={() => setCashReceived(String(note))}
+              >
+                {note}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Totals */}
+      {/* Totals, Cash Given & Balance / Change */}
       <div
         className="section-linen"
         style={{
           padding: '10px 12px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '4px',
+          gap: '6px',
           flexShrink: 0,
         }}
       >
@@ -336,6 +350,7 @@ export default function BillCartPanel({
           style={{
             display: 'flex',
             justifyContent: 'space-between',
+            alignItems: 'center',
             fontSize: '1.12rem',
             fontWeight: 700,
           }}
@@ -343,20 +358,60 @@ export default function BillCartPanel({
           <span>{t('netTotal')}</span>
           <span style={{ color: 'var(--burgundy)' }}>{formatCurrency(netTotal)}</span>
         </div>
-        {parsedCash > 0 && (
+
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            fontSize: '0.88rem',
+            color: 'var(--espresso)',
+            borderTop: '1px solid var(--border)',
+            paddingTop: '6px',
+          }}
+        >
+          <span style={{ fontWeight: 600 }}>{t('cashGivenSummary')}</span>
+          <strong style={{ fontWeight: 700 }}>
+            {hasEnteredCash
+              ? formatCurrency(parsedCash)
+              : `${t('exact')} (${formatCurrency(netTotal)})`}
+          </strong>
+        </div>
+
+        {isCashShort ? (
           <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              fontSize: '0.84rem',
-              color: 'var(--espresso-muted)',
-              borderTop: '1px solid var(--border)',
-              paddingTop: '4px',
-              marginTop: '2px',
+              alignItems: 'center',
+              fontSize: '0.9rem',
+              padding: '6px 8px',
+              borderRadius: '7px',
+              backgroundColor: 'var(--danger-bg)',
+              color: 'var(--danger)',
+              fontWeight: 700,
+            }}
+          >
+            <span>{t('shortAmount')}</span>
+            <span>{formatCurrency(shortBy)}</span>
+          </div>
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              fontSize: '0.96rem',
+              padding: '6px 8px',
+              borderRadius: '7px',
+              backgroundColor: balance > 0 ? 'var(--success-bg)' : 'var(--surface)',
+              border: `1px solid ${balance > 0 ? 'rgba(22, 163, 74, 0.35)' : 'var(--border)'}`,
+              color: balance > 0 ? '#15803D' : 'var(--espresso)',
+              fontWeight: 800,
             }}
           >
             <span>{t('balanceChange')}</span>
-            <strong style={{ color: 'var(--espresso)' }}>{formatCurrency(balance)}</strong>
+            <span style={{ fontSize: '1.04rem' }}>{formatCurrency(balance)}</span>
           </div>
         )}
       </div>
@@ -367,7 +422,7 @@ export default function BillCartPanel({
           type="button"
           className="btn-primary"
           style={{ width: '100%', padding: '11px' }}
-          disabled={cart.length === 0 || submitting}
+          disabled={cart.length === 0 || submitting || isCashShort}
           onClick={onSubmitBill}
         >
           <Printer size={17} />

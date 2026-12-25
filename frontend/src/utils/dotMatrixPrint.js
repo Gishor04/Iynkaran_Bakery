@@ -24,13 +24,12 @@ function twoColLine(left, right, width) {
   return l + ' '.repeat(space) + r;
 }
 
-function moneyNum(val) {
+export function moneyNum(val) {
   return (Number(val) || 0).toFixed(2);
 }
 
 /**
- * Generates plain-text monospace receipt formatted for 76mm / 80mm thermal roll
- * printers (42 columns, e.g. Xprinter XP-80T).
+ * Plain-text receipt formatted for 42-column .TXT download / clipboard copy.
  */
 export function buildDotMatrixReceiptText(bill, { includeFooter = true } = {}) {
   const width = 42;
@@ -41,7 +40,8 @@ export function buildDotMatrixReceiptText(bill, { includeFooter = true } = {}) {
   lines.push(eq);
   lines.push(centerLine(BAKERY_INFO.englishName, width));
   lines.push(centerLine(BAKERY_INFO.englishAddress, width));
-  lines.push(centerLine(`Tel: ${BAKERY_INFO.phone} | Reg: ${BAKERY_INFO.regNo}`, width));
+  lines.push(centerLine(`Tel: ${BAKERY_INFO.phone}`, width));
+  lines.push(centerLine(`Reg: ${BAKERY_INFO.regNo}`, width));
   lines.push(eq);
 
   lines.push(`Bill No : ${bill.invoiceNumber}`);
@@ -99,9 +99,211 @@ export function buildDotMatrixReceiptText(bill, { includeFooter = true } = {}) {
   return lines.join('\n');
 }
 
-export function estimateReceiptHeightMm(receiptText) {
-  const lineCount = String(receiptText || '').split('\n').length;
-  return Math.max(125, Math.ceil(lineCount * 4.1 + 48));
+/**
+ * High-contrast monochrome thermal CSS shared by both the receipt preview modal
+ * and the hidden XP-80T print iframe so fonts, crest, and alignment stay large & razor-sharp.
+ */
+export const THERMAL_RECEIPT_CSS = `
+  .receipt-sheet {
+    width: 72mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4px 2px;
+    background: #ffffff;
+    color: #000000;
+    font-family: Arial, 'Segoe UI', Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.38;
+    font-variant-numeric: tabular-nums;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .receipt-sheet * {
+    box-sizing: border-box;
+    color: #000000;
+  }
+  .receipt-brand-box {
+    border: 2px solid #000000;
+    border-radius: 4px;
+    padding: 7px 6px 6px;
+    text-align: center;
+    background: #ffffff;
+    margin-bottom: 6px;
+  }
+  .receipt-brand-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid #000000;
+    margin-bottom: 5px;
+  }
+  .receipt-crest-svg {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .receipt-brand-titles {
+    text-align: left;
+  }
+  .receipt-tamil-title {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .receipt-english-title {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+  .receipt-address {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .receipt-phones {
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .receipt-reg {
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .receipt-meta {
+    padding: 5px 0;
+    border-bottom: 2px dashed #000000;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .receipt-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .receipt-meta-label {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .receipt-meta-val {
+    font-weight: 800;
+    text-align: right;
+    word-break: break-word;
+  }
+  .receipt-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    border-bottom: 2px solid #000000;
+  }
+  .receipt-items-table thead th {
+    font-size: 11.5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 5px 2px;
+    border-bottom: 1.8px solid #000000;
+    text-align: left;
+  }
+  .receipt-items-table thead th.num,
+  .receipt-items-table tbody td.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .receipt-items-table tbody td {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 2px;
+    vertical-align: top;
+    border-bottom: 1px dashed #999999;
+  }
+  .receipt-items-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .receipt-item-name {
+    word-break: break-word;
+    padding-right: 4px;
+  }
+  .receipt-summary {
+    padding-top: 6px;
+  }
+  .receipt-sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .receipt-grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16.5px;
+    font-weight: 900;
+    padding: 6px 0;
+    margin: 4px 0 6px;
+    border-top: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+  }
+  .receipt-cash-box {
+    border: 1.8px solid #000000;
+    border-radius: 3px;
+    padding: 5px 7px;
+    margin-bottom: 7px;
+  }
+  .receipt-cash-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .receipt-change-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15.5px;
+    font-weight: 900;
+    padding-top: 4px;
+    border-top: 1.5px dashed #000000;
+  }
+  .receipt-footer {
+    text-align: center;
+    border-top: 2px dashed #000000;
+    padding-top: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .receipt-powered-by {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-top: 6px;
+  }
+`;
+
+export function estimateReceiptHeightMm(bill) {
+  const items = bill?.items || [];
+  let itemMm = 0;
+  for (const item of items) {
+    const nameLen = String(item.name || '').length;
+    const wrappedLines = Math.max(1, Math.ceil(nameLen / 16));
+    itemMm += wrappedLines * 5.8 + 3;
+  }
+  const extraPhoneMm = bill?.customerPhone ? 6 : 0;
+  const discountMm = Number(bill?.discountAmount) > 0 ? 11 : 0;
+  return Math.max(148, Math.ceil(132 + itemMm + extraPhoneMm + discountMm));
 }
 
 function escapeHtml(str) {
@@ -113,13 +315,15 @@ function escapeHtml(str) {
 }
 
 /**
- * Prints the receipt using an isolated hidden iframe with explicit 80mm x <height>mm
- * @page sizing so Windows POS80 / Xprinter XP-80T drivers do not default to 3276mm roll height.
+ * Prints the rendered thermal receipt sheet via an isolated hidden iframe with explicit
+ * 80mm x <height>mm @page dimensions for Windows POS80 / Xprinter XP-80T drivers.
  */
-export function printThermalReceipt(bill) {
-  const receiptText = buildDotMatrixReceiptText(bill, { includeFooter: false });
-  const heightMm = estimateReceiptHeightMm(receiptText);
-  const logoUrl = `${window.location.origin}/images/bakery-banner.jpg`;
+export function printThermalReceipt(bill, receiptElement = null) {
+  const targetEl = receiptElement || document.getElementById('thermal-receipt-sheet');
+  const receiptHtml = targetEl
+    ? targetEl.outerHTML
+    : `<pre>${escapeHtml(buildDotMatrixReceiptText(bill))}</pre>`;
+  const heightMm = estimateReceiptHeightMm(bill);
 
   const existing = document.getElementById('inkaran-print-iframe');
   if (existing) existing.remove();
@@ -143,94 +347,38 @@ export function printThermalReceipt(bill) {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(bill.invoiceNumber || 'Receipt')}</title>
+  <title>${escapeHtml(bill?.invoiceNumber || 'Receipt')}</title>
   <style>
     @page {
       size: 80mm ${heightMm}mm;
       margin: 2mm 4mm 4mm 4mm;
     }
-    * {
-      box-sizing: border-box;
-    }
     html, body {
       margin: 0;
       padding: 0;
-      width: 70mm;
+      width: 72mm;
       background: #ffffff;
       color: #000000;
-      font-family: 'Courier New', Consolas, monospace;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .receipt-wrap {
-      width: 70mm;
-      margin: 0 auto;
-    }
-    .logo-wrap {
-      width: 100%;
-      margin-bottom: 4px;
-      text-align: center;
-    }
-    .logo-img {
-      width: 100%;
-      max-width: 68mm;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      filter: grayscale(100%) contrast(155%);
-    }
-    pre {
-      margin: 0;
-      font-family: 'Courier New', Consolas, monospace;
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1.38;
-      color: #000000;
-      white-space: pre;
-    }
-    .powered-by {
-      text-align: center;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 7.8px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: #000000;
-      margin-top: 4px;
-    }
+    ${THERMAL_RECEIPT_CSS}
   </style>
 </head>
 <body>
-  <div class="receipt-wrap">
-    <div class="logo-wrap">
-      <img id="receipt-logo" class="logo-img" src="${escapeHtml(logoUrl)}" alt="Inkaran Bakery" />
-    </div>
-    <pre>${escapeHtml(receiptText)}</pre>
-    <div class="powered-by">POWERED BY AVENTRIX SOLUTIONS</div>
-  </div>
+  ${receiptHtml}
 </body>
 </html>`);
   doc.close();
 
-  let printed = false;
-  const triggerPrint = () => {
-    if (printed) return;
-    printed = true;
+  setTimeout(() => {
     try {
       iframe.contentWindow?.focus();
       iframe.contentWindow?.print();
     } catch {
       window.print();
     }
-  };
-
-  const img = doc.getElementById('receipt-logo');
-  if (img && !img.complete) {
-    img.onload = () => setTimeout(triggerPrint, 60);
-    img.onerror = () => setTimeout(triggerPrint, 60);
-    setTimeout(triggerPrint, 1200);
-  } else {
-    setTimeout(triggerPrint, 80);
-  }
+  }, 80);
 }
 
 export function downloadDotMatrixTextFile(bill) {

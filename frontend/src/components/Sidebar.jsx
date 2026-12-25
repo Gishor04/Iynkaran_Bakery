@@ -311,9 +311,9 @@ export default function Sidebar({
               <MapPin size={12} style={{ flexShrink: 0, marginTop: '2px', color: '#93C5FD' }} />
               <span>{BAKERY_INFO.tamilAddress}</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <Phone size={12} style={{ flexShrink: 0, color: '#93C5FD' }} />
-              <span style={{ fontWeight: 700, color: '#FFFFFF' }}>{BAKERY_INFO.phone}</span>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '5px' }}>
+              <Phone size={12} style={{ flexShrink: 0, marginTop: '2px', color: '#93C5FD' }} />
+              <span style={{ fontWeight: 700, color: '#FFFFFF', lineHeight: 1.35 }}>{BAKERY_INFO.phone}</span>
             </div>
           </div>
         )}

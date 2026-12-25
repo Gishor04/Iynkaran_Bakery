@@ -418,10 +418,10 @@ textarea {
 .dot-matrix-paper {
   background-color: #ffffff;
   color: #000000;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.42;
-  padding: 14px 12px;
+  font-family: Arial, 'Segoe UI', Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.38;
+  padding: 12px 10px;
   border: 1px dashed #666;
   margin: 0 auto;
   box-sizing: content-box;
@@ -530,8 +530,8 @@ textarea {
   }
 
   #dot-matrix-print-root {
-    width: 70mm !important;
-    max-width: 70mm !important;
+    width: 72mm !important;
+    max-width: 72mm !important;
     background: #ffffff !important;
     color: #000000 !important;
     border: none !important;
@@ -542,16 +542,16 @@ textarea {
 
   .dot-matrix-paper,
   .dot-matrix-paper.roll-42 {
-    width: 70mm !important;
-    max-width: 70mm !important;
+    width: 72mm !important;
+    max-width: 72mm !important;
     border: none !important;
     padding: 0 !important;
     margin: 0 !important;
     color: #000000 !important;
-    font-family: 'Courier New', Consolas, monospace !important;
-    font-size: 9.8px !important;
-    font-weight: 600 !important;
-    line-height: 1.35 !important;
+    font-family: Arial, 'Segoe UI', Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.38 !important;
   }
 
   .bill-logo-header {

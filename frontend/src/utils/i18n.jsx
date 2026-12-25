@@ -103,13 +103,15 @@ const TRANSLATIONS = {
     ta: 'பில் ஆரம்பிக்க இடதுபக்க பொருட்களைத் தேர்ந்தெடுக்கவும்',
   },
   cashReceivedLabel: {
-    en: 'Cash Received (LKR)',
-    ta: 'பெற்ற பணம் (LKR)',
+    en: 'Cash Given by Customer (LKR)',
+    ta: 'வாடிக்கையாளர் கொடுத்த பணம் (LKR)',
   },
   cashOnly: { en: 'Cash Only', ta: 'பணம் மட்டும்' },
   exact: { en: 'Exact', ta: 'சரியான தொகை' },
   netTotal: { en: 'Net Total', ta: 'மொத்தத் தொகை' },
-  balanceChange: { en: 'Balance / Change', ta: 'மீதிப் பணம்' },
+  cashGivenSummary: { en: 'Cash Given', ta: 'கொடுத்த பணம்' },
+  balanceChange: { en: 'Balance / Change (Return)', ta: 'திருப்பிக் கொடுக்கும் மீதி' },
+  shortAmount: { en: 'Cash Short by', ta: 'குறைவான பணம்' },
   savingBill: { en: 'Saving Bill...', ta: 'பில் சேமிக்கப்படுகிறது...' },
   completePrintBill: {
     en: 'Complete & Print  Bill',

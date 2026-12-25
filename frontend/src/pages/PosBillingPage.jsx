@@ -175,6 +175,17 @@ export default function PosBillingPage({ products, onBillCreated, onShowReceipt 
 
   const handleSubmitBill = async () => {
     if (cart.length === 0) return;
+    const netTotal =
+      Math.round(cart.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100) / 100;
+    const hasEnteredCash = cashReceived !== '' && cashReceived !== null && cashReceived !== undefined;
+    const enteredCash = hasEnteredCash ? Number(cashReceived) || 0 : netTotal;
+    if (hasEnteredCash && enteredCash < netTotal) {
+      setErrorMsg(
+        `Cash given (Rs. ${enteredCash.toFixed(2)}) is less than bill total (Rs. ${netTotal.toFixed(2)}).`
+      );
+      return;
+    }
+
     setSubmitting(true);
     setErrorMsg('');
 
@@ -190,7 +201,7 @@ export default function PosBillingPage({ products, onBillCreated, onShowReceipt 
           unitPrice: item.price,
         })),
         paymentMethod: 'Cash',
-        cashReceived: Number(cashReceived) || 0,
+        cashReceived: enteredCash,
         customerName: customerName.trim() || 'Walk-in Customer',
         customerPhone: customerPhone.trim(),
       };
