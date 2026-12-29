@@ -2,12 +2,9 @@
  * Validation helpers for product and bill payloads.
  */
 function validateProductPayload(req, res, next) {
-  const { name, sku, category, price } = req.body;
+  const { name, category, price } = req.body;
   if (!name || !String(name).trim()) {
     return res.status(400).json({ success: false, message: 'Product name is required.' });
-  }
-  if (!sku || !String(sku).trim()) {
-    return res.status(400).json({ success: false, message: 'Product SKU is required.' });
   }
   if (!category || !String(category).trim()) {
     return res.status(400).json({ success: false, message: 'Product category is required.' });

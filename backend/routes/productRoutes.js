@@ -12,6 +12,19 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 },
 });
 
+function generateAutoSku(category = '') {
+  const prefixMap = {
+    'Bread & Buns': 'BRD',
+    'Pastries & Savories': 'PAS',
+    Cakes: 'CAK',
+    'Cookies & Biscuits': 'COK',
+    Beverages: 'BEV',
+  };
+  const prefix = prefixMap[category] || 'ITM';
+  const suffix = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`.toUpperCase();
+  return `${prefix}-${suffix}`;
+}
+
 // GET /api/products/categories
 router.get('/categories', requireAuth, (_req, res) => {
   res.json({ success: true, data: PRODUCT_CATEGORIES });
@@ -79,7 +92,7 @@ router.post(
         return res.status(400).json({
           success: false,
           message:
-            'No product rows could be detected in this file. Check column headers (Name, SKU, Category, Price, Unit, Stock).',
+            'No product rows could be detected in this file. Check column headers (Name, Category, Price, Unit).',
         });
       }
 
@@ -110,13 +123,15 @@ router.post('/bulk', requireAuth, requireAdmin, async (req, res, next) => {
     const saved = [];
 
     for (const item of products) {
-      if (!item.name || !item.sku) continue;
-      const sku = String(item.sku).trim().toUpperCase();
+      if (!item.name || !String(item.name).trim()) continue;
+      const providedSku = item.sku ? String(item.sku).trim().toUpperCase() : '';
+      const category = PRODUCT_CATEGORIES.includes(item.category) ? item.category : 'Bread & Buns';
+      const sku = providedSku || generateAutoSku(category);
       const payload = {
         name: String(item.name).trim(),
         tamilName: item.tamilName ? String(item.tamilName).trim() : '',
         sku,
-        category: PRODUCT_CATEGORIES.includes(item.category) ? item.category : 'Bread & Buns',
+        category,
         price: Math.max(0, Number(item.price) || 0),
         unit: item.unit ? String(item.unit).trim() : 'pc',
         image: item.image ? String(item.image).trim() : '/images/products/buns.jpg',
@@ -125,7 +140,7 @@ router.post('/bulk', requireAuth, requireAdmin, async (req, res, next) => {
         isAvailable: item.isAvailable !== false,
       };
 
-      const existing = await Product.findOne({ sku });
+      const existing = providedSku ? await Product.findOne({ sku: providedSku }) : null;
       if (existing) {
         const updated = await Product.findByIdAndUpdate(existing._id, payload, {
           new: true,
@@ -152,7 +167,13 @@ router.post('/bulk', requireAuth, requireAdmin, async (req, res, next) => {
 // POST /api/products (Admin only)
 router.post('/', requireAuth, requireAdmin, validateProductPayload, async (req, res, next) => {
   try {
-    const product = await Product.create(req.body);
+    const payload = { ...req.body };
+    if (!payload.sku || !String(payload.sku).trim()) {
+      payload.sku = generateAutoSku(payload.category);
+    } else {
+      payload.sku = String(payload.sku).trim().toUpperCase();
+    }
+    const product = await Product.create(payload);
     res.status(201).json({ success: true, data: product });
   } catch (err) {
     next(err);
@@ -162,7 +183,11 @@ router.post('/', requireAuth, requireAdmin, validateProductPayload, async (req, 
 // PUT /api/products/:id (Admin only — prevents non-admins from changing prices)
 router.put('/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+    const payload = { ...req.body };
+    if (payload.sku !== undefined && !String(payload.sku).trim()) {
+      delete payload.sku;
+    }
+    const product = await Product.findByIdAndUpdate(req.params.id, payload, {
       new: true,
       runValidators: true,
     });

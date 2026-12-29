@@ -14,6 +14,7 @@ import {
 import { api } from '../services/api';
 import { formatCurrency } from '../utils/formatters';
 import { useLanguage } from '../utils/i18n';
+import ProductPhotoPicker from '../components/ProductPhotoPicker';
 
 const CATEGORIES = [
   'Bread & Buns',
@@ -89,13 +90,10 @@ const PRESET_IMAGES = [
 const EMPTY_FORM = {
   name: '',
   tamilName: '',
-  sku: '',
   category: 'Bread & Buns',
   price: '',
   unit: 'pc',
   image: '/images/products/buns.jpg',
-  stock: '25',
-  minStock: '10',
   isAvailable: true,
 };
 
@@ -131,13 +129,10 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
     setForm({
       name: prod.name,
       tamilName: prod.tamilName || '',
-      sku: prod.sku,
       category: prod.category,
       price: String(prod.price),
       unit: prod.unit || 'pc',
       image: prod.image || '/images/products/buns.jpg',
-      stock: String(prod.stock),
-      minStock: String(prod.minStock ?? 10),
       isAvailable: prod.isAvailable !== false,
     });
     setError('');
@@ -153,8 +148,6 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
       const payload = {
         ...form,
         price: Number(form.price),
-        stock: Number(form.stock) || 0,
-        minStock: Number(form.minStock) || 0,
       };
       if (editingId) {
         await api.updateProduct(editingId, payload);
@@ -177,39 +170,42 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
     await onProductsChanged();
   };
 
+  const handleToggleAvailability = async (prod) => {
+    if (!isAdmin) return;
+    try {
+      await api.updateProduct(prod._id, {
+        isAvailable: prod.isAvailable === false,
+      });
+      await onProductsChanged();
+    } catch (err) {
+      setError(err.message || 'Could not update availability.');
+    }
+  };
+
   const handleDownloadTemplate = () => {
     const templateRows = [
       {
         Name: 'Butter Bun',
         'Tamil Name': 'பட்டர் பன்',
-        SKU: 'BRD-101',
         Category: 'Bread & Buns',
         Price: 90,
         Unit: 'pc',
-        Stock: 40,
-        'Min Stock': 10,
         Image: '/images/products/buns.jpg',
       },
       {
         Name: 'Chicken Roll',
         'Tamil Name': 'சிக்கன் ரோல்',
-        SKU: 'PAS-102',
         Category: 'Pastries & Savories',
         Price: 150,
         Unit: 'pc',
-        Stock: 30,
-        'Min Stock': 10,
         Image: '/images/products/chicken-roll.jpg',
       },
       {
         Name: 'Butter Cake Slice',
         'Tamil Name': 'பட்டர் கேக்',
-        SKU: 'CAK-103',
         Category: 'Cakes',
         Price: 180,
         Unit: 'slice',
-        Stock: 25,
-        'Min Stock': 8,
         Image: '/images/products/butter-cake-slice.jpg',
       },
     ];
@@ -219,12 +215,9 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
     itemsSheet['!cols'] = [
       { wch: 22 },
       { wch: 18 },
-      { wch: 12 },
       { wch: 22 },
       { wch: 10 },
       { wch: 10 },
-      { wch: 10 },
-      { wch: 12 },
       { wch: 34 },
     ];
     XLSX.utils.book_append_sheet(workbook, itemsSheet, 'Bakery Items');
@@ -232,7 +225,6 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
     const guideRows = [
       { Field: 'Name', Required: 'Yes', Notes: 'English product name (e.g. Butter Bun)' },
       { Field: 'Tamil Name', Required: 'Optional', Notes: 'Tamil name for POS & display' },
-      { Field: 'SKU', Required: 'Optional', Notes: 'Unique item code (auto-generated if blank)' },
       {
         Field: 'Category',
         Required: 'Optional',
@@ -240,8 +232,6 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
       },
       { Field: 'Price', Required: 'Yes', Notes: 'Selling price in LKR (numbers only)' },
       { Field: 'Unit', Required: 'Optional', Notes: 'pc, loaf, pkt, slice, cup (default: pc)' },
-      { Field: 'Stock', Required: 'Optional', Notes: 'Available stock quantity (default: 25)' },
-      { Field: 'Min Stock', Required: 'Optional', Notes: 'Low stock alert level (default: 10)' },
       { Field: 'Image', Required: 'Optional', Notes: 'Leave blank to auto-match bakery photo' },
     ];
     const guideSheet = XLSX.utils.json_to_sheet(guideRows);
@@ -269,13 +259,10 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
         setForm({
           name: one.name || '',
           tamilName: one.tamilName || '',
-          sku: one.sku || '',
           category: one.category || 'Bread & Buns',
           price: String(one.price ?? ''),
           unit: one.unit || 'pc',
           image: one.image || '/images/products/buns.jpg',
-          stock: String(one.stock ?? 25),
-          minStock: String(one.minStock ?? 10),
           isAvailable: true,
         });
         setShowForm(true);
@@ -489,11 +476,9 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
                   <th>Photo</th>
                   <th>English Name</th>
                   <th>Tamil Name</th>
-                  <th>SKU</th>
                   <th>Category</th>
                   <th>Price (LKR)</th>
                   <th>Unit</th>
-                  <th>Stock</th>
                   <th />
                 </tr>
               </thead>
@@ -530,14 +515,6 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
                       />
                     </td>
                     <td>
-                      <input
-                        className="input-field"
-                        style={{ width: '95px', padding: '6px 8px' }}
-                        value={row.sku}
-                        onChange={(e) => updateImportedRow(idx, 'sku', e.target.value.toUpperCase())}
-                      />
-                    </td>
-                    <td>
                       <select
                         className="input-field"
                         style={{ minWidth: '150px', padding: '6px 8px' }}
@@ -567,16 +544,6 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
                         style={{ width: '70px', padding: '6px 8px' }}
                         value={row.unit}
                         onChange={(e) => updateImportedRow(idx, 'unit', e.target.value)}
-                      />
-                    </td>
-                    <td>
-                      <input
-                        type="number"
-                        min="0"
-                        className="input-field"
-                        style={{ width: '75px', padding: '6px 8px' }}
-                        value={row.stock}
-                        onChange={(e) => updateImportedRow(idx, 'stock', e.target.value)}
                       />
                     </td>
                     <td>
@@ -656,15 +623,6 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
               />
             </div>
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 600 }}>SKU Code *</label>
-              <input
-                required
-                className="input-field"
-                value={form.sku}
-                onChange={(e) => setForm({ ...form, sku: e.target.value.toUpperCase() })}
-              />
-            </div>
-            <div>
               <label style={{ fontSize: '0.78rem', fontWeight: 600 }}>Category *</label>
               <select
                 className="input-field"
@@ -699,39 +657,23 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
               />
             </div>
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 600 }}>Stock Qty</label>
-              <input
-                type="number"
-                min="0"
-                className="input-field"
-                value={form.stock}
-                onChange={(e) => setForm({ ...form, stock: e.target.value })}
-              />
-            </div>
-            <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 600 }}>Product Photo Preset</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 600 }}>Menu Status</label>
               <select
                 className="input-field"
-                value={PRESET_IMAGES.some((p) => p.path === form.image) ? form.image : ''}
-                onChange={(e) => e.target.value && setForm({ ...form, image: e.target.value })}
+                value={form.isAvailable ? 'available' : 'unavailable'}
+                onChange={(e) =>
+                  setForm({ ...form, isAvailable: e.target.value === 'available' })
+                }
               >
-                <option value="">Custom Image URL</option>
-                {PRESET_IMAGES.map((p) => (
-                  <option key={p.path} value={p.path}>
-                    {p.label}
-                  </option>
-                ))}
+                <option value="available">{t('available')}</option>
+                <option value="unavailable">{t('unavailable')}</option>
               </select>
             </div>
-            <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 600 }}>Image URL / Path</label>
-              <input
-                className="input-field"
-                value={form.image}
-                onChange={(e) => setForm({ ...form, image: e.target.value })}
-                placeholder="/images/products/buns.jpg"
-              />
-            </div>
+            <ProductPhotoPicker
+              value={form.image}
+              onChange={(nextImage) => setForm({ ...form, image: nextImage })}
+              presets={PRESET_IMAGES}
+            />
           </div>
 
           <div style={{ marginTop: '14px', display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
@@ -748,18 +690,17 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
             <thead>
               <tr>
                 <th>Photo</th>
-                <th>SKU</th>
                 <th>Item Name</th>
                 <th>Category</th>
                 <th style={{ textAlign: 'right' }}>Price</th>
-                <th style={{ textAlign: 'right' }}>Stock</th>
+                <th>Unit</th>
                 <th>Status</th>
                 {isAdmin && <th style={{ textAlign: 'right' }}>Admin Actions</th>}
               </tr>
             </thead>
             <tbody>
               {products.map((prod) => {
-                const low = prod.stock <= (prod.minStock ?? 10);
+                const isAvailable = prod.isAvailable !== false;
                 return (
                   <tr key={prod._id}>
                     <td>
@@ -777,7 +718,6 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
                         }}
                       />
                     </td>
-                    <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem' }}>{prod.sku}</td>
                     <td>
                       <div style={{ fontWeight: 600 }}>{prod.name}</div>
                       {prod.tamilName && (
@@ -792,16 +732,22 @@ export default function ProductsPage({ products, currentUser, onProductsChanged 
                     <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--burgundy)' }}>
                       {formatCurrency(prod.price)}
                     </td>
-                    <td style={{ textAlign: 'right' }}>
-                      {prod.stock} {prod.unit}
-                    </td>
+                    <td>{prod.unit || 'pc'}</td>
                     <td>
-                      {prod.stock <= 0 ? (
-                        <span className="badge badge-danger">Out of Stock</span>
-                      ) : low ? (
-                        <span className="badge badge-warning">Low Stock</span>
+                      {isAdmin ? (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleAvailability(prod)}
+                          title={isAvailable ? 'Click to mark unavailable' : 'Click to mark available'}
+                          className={`badge ${isAvailable ? 'badge-success' : 'badge-danger'}`}
+                          style={{ border: 'none', cursor: 'pointer' }}
+                        >
+                          {isAvailable ? t('available') : t('unavailable')}
+                        </button>
                       ) : (
-                        <span className="badge badge-success">In Stock</span>
+                        <span className={`badge ${isAvailable ? 'badge-success' : 'badge-danger'}`}>
+                          {isAvailable ? t('available') : t('unavailable')}
+                        </span>
                       )}
                     </td>
                     {isAdmin && (

@@ -1,6 +1,5 @@
 const express = require('express');
 const Bill = require('../models/Bill');
-const { Product } = require('../models/Product');
 const { validateBillPayload } = require('../middleware/validateRequest');
 
 const router = express.Router();
@@ -174,19 +173,6 @@ router.post('/', validateBillPayload, async (req, res, next) => {
       notes: notes.trim(),
       billedAt: billDate,
     });
-
-    // Deduct stock for linked products without letting stock drop below zero
-    for (const item of normalizedItems) {
-      if (item.productId) {
-        await Product.findByIdAndUpdate(item.productId, [
-          {
-            $set: {
-              stock: { $max: [0, { $subtract: ['$stock', item.quantity] }] },
-            },
-          },
-        ]);
-      }
-    }
 
     res.status(201).json({ success: true, data: bill });
   } catch (err) {

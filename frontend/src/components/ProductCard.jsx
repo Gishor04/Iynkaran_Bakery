@@ -12,8 +12,7 @@ const CATEGORY_BADGE_STYLES = {
 
 export default function ProductCard({ product, onAdd, cartQty = 0 }) {
   const { t, tCategory } = useLanguage();
-  const outOfStock = !product.isAvailable || product.stock <= 0;
-  const lowStock = product.stock > 0 && product.stock <= product.minStock;
+  const isUnavailable = product.isAvailable === false;
   const imgSrc = product.image || '/images/products/buns.jpg';
   const badgeColor = CATEGORY_BADGE_STYLES[product.category] || {
     bg: 'rgba(9, 21, 46, 0.9)',
@@ -23,15 +22,15 @@ export default function ProductCard({ product, onAdd, cartQty = 0 }) {
   return (
     <button
       type="button"
-      disabled={outOfStock}
+      disabled={isUnavailable}
       onClick={() => onAdd(product)}
       className="card product-card-hover"
       style={{
         textAlign: 'left',
         padding: 0,
         overflow: 'hidden',
-        cursor: outOfStock ? 'not-allowed' : 'pointer',
-        opacity: outOfStock ? 0.55 : 1,
+        cursor: isUnavailable ? 'not-allowed' : 'pointer',
+        opacity: isUnavailable ? 0.55 : 1,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -155,14 +154,10 @@ export default function ProductCard({ product, onAdd, cartQty = 0 }) {
             style={{
               fontSize: '0.73rem',
               fontWeight: 600,
-              color: outOfStock
-                ? 'var(--danger)'
-                : lowStock
-                ? 'var(--warning)'
-                : 'var(--espresso-muted)',
+              color: isUnavailable ? 'var(--danger)' : 'var(--espresso-muted)',
             }}
           >
-            {outOfStock ? t('outOfStock') : `${t('stockLabel')}: ${product.stock} ${product.unit}`}
+            {isUnavailable ? t('unavailable') : `Unit: ${product.unit || 'pc'}`}
           </div>
 
           <span

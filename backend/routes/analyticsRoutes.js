@@ -142,12 +142,11 @@ router.get('/overview', async (_req, res, next) => {
     const yearStart = new Date(`${today.year}-01-01T00:00:00.000${TIMEZONE}`);
     const yearEnd = new Date(`${today.year}-12-31T23:59:59.999${TIMEZONE}`);
 
-    const [todayAgg, monthAgg, yearAgg, lowStockProducts, totalProducts, yearsRes] =
+    const [todayAgg, monthAgg, yearAgg, totalProducts, yearsRes] =
       await Promise.all([
         aggregateSalesRange(todayStart, todayEnd),
         aggregateSalesRange(monthStart, monthEnd),
         aggregateSalesRange(yearStart, yearEnd),
-        Product.find({ $expr: { $lte: ['$stock', '$minStock'] } }).select('name stock minStock unit'),
         Product.countDocuments(),
         Bill.aggregate([
           {
@@ -172,8 +171,8 @@ router.get('/overview', async (_req, res, next) => {
         thisMonth: monthAgg.summary,
         thisYear: yearAgg.summary,
         totalProducts,
-        lowStockCount: lowStockProducts.length,
-        lowStockProducts,
+        lowStockCount: 0,
+        lowStockProducts: [],
         availableYears,
       },
     });

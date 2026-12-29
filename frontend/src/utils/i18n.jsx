@@ -56,7 +56,7 @@ const TRANSLATIONS = {
   navBills: { en: 'Bill History', ta: 'பில் வரலாறு' },
   navBillsSub: { en: 'Reprint & Search', ta: 'மறுஅச்சு & தேடல்' },
   navProducts: { en: 'Bakery Items', ta: 'பொருட்கள்' },
-  navProductsSubAdmin: { en: 'Edit Prices & Stock', ta: 'விலை & கையிருப்பு' },
+  navProductsSubAdmin: { en: 'Edit Prices & Menu', ta: 'விலை & பட்டியல்' },
   navProductsSubUser: { en: 'View Menu (Read-Only)', ta: 'பட்டியல் பார்வை' },
   navAccountAdmin: { en: 'My Account', ta: 'என் கணக்கு' },
   navAccountUser: { en: 'Cashier Account', ta: 'காசாளர் கணக்கு' },
@@ -76,9 +76,11 @@ const TRANSLATIONS = {
 
   // POS & Cart
   searchProductsPlaceholder: {
-    en: 'Search bread, cake, bun, roll, SKU...',
-    ta: 'பாண், கேக், பன், ரோல், SKU தேடுக...',
+    en: 'Search bread, cake, bun, roll...',
+    ta: 'பாண், கேக், பன், ரோல் தேடுக...',
   },
+  available: { en: 'Available', ta: 'கிடைக்கும்' },
+  unavailable: { en: 'Unavailable', ta: 'கிடைக்கவில்லை' },
   outOfStock: { en: 'Out of stock', ta: 'கையிருப்பு இல்லை' },
   stockLabel: { en: 'Stock', ta: 'கையிருப்பு' },
   customerBill: { en: 'Customer Bill', ta: 'வாடிக்கையாளர் பில்' },

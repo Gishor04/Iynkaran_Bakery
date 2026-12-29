@@ -57,7 +57,7 @@ export default function PosBillingPage({ products, onBillCreated, onShowReceipt 
         !q ||
         p.name.toLowerCase().includes(q) ||
         (p.tamilName && p.tamilName.toLowerCase().includes(q)) ||
-        p.sku.toLowerCase().includes(q);
+        (p.sku && p.sku.toLowerCase().includes(q));
       return catOk && searchOk;
     });
   }, [products, selectedCategory, search]);
@@ -76,7 +76,6 @@ export default function PosBillingPage({ products, onBillCreated, onShowReceipt 
     setCart((prev) => {
       const existing = prev.find((item) => item._id === product._id);
       if (existing) {
-        if (existing.quantity >= product.stock) return prev;
         return prev.map((item) =>
           item._id === product._id ? { ...item, quantity: item.quantity + 1 } : item
         );
@@ -90,10 +89,8 @@ export default function PosBillingPage({ products, onBillCreated, onShowReceipt 
       setCart((prev) => prev.filter((item) => item._id !== id));
       return;
     }
-    const prod = products.find((p) => p._id === id);
-    const cappedQty = prod ? Math.min(nextQty, prod.stock) : nextQty;
     setCart((prev) =>
-      prev.map((item) => (item._id === id ? { ...item, quantity: cappedQty } : item))
+      prev.map((item) => (item._id === id ? { ...item, quantity: nextQty } : item))
     );
   };
 
@@ -154,7 +151,7 @@ export default function PosBillingPage({ products, onBillCreated, onShowReceipt 
       if (!fresh) return item;
       return {
         ...fresh,
-        quantity: Math.max(1, Math.min(item.quantity, fresh.stock || item.quantity)),
+        quantity: Math.max(1, item.quantity),
       };
     });
 
