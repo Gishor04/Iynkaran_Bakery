@@ -34,17 +34,21 @@ async function generateInvoiceNumber(billedAt) {
   return `${prefix}${String(seq).padStart(4, '0')}`;
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 // GET /api/bills
 router.get('/', async (req, res, next) => {
   try {
-    const { search, paymentMethod, startDate, endDate, limit = 100 } = req.query;
+    const { search, paymentMethod, startDate, endDate, limit = 100, page } = req.query;
     const filter = {};
 
     if (paymentMethod && paymentMethod !== 'All') {
       filter.paymentMethod = paymentMethod;
     }
     if (search && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
       filter.$or = [
         { invoiceNumber: regex },
         { customerName: regex },
@@ -61,9 +65,35 @@ router.get('/', async (req, res, next) => {
       }
     }
 
+    const safeLimit = Math.min(Math.max(Number(limit) || 100, 1), 500);
+    const hasPagination = page !== undefined && page !== '';
+
+    if (hasPagination) {
+      const total = await Bill.countDocuments(filter);
+      const totalPages = Math.max(1, Math.ceil(total / safeLimit));
+      const safePage = Math.min(Math.max(parseInt(page, 10) || 1, 1), totalPages);
+      const skip = (safePage - 1) * safeLimit;
+
+      const bills = await Bill.find(filter)
+        .sort({ billedAt: -1 })
+        .skip(skip)
+        .limit(safeLimit);
+
+      return res.json({
+        success: true,
+        data: bills,
+        pagination: {
+          page: safePage,
+          limit: safeLimit,
+          total,
+          totalPages,
+        },
+      });
+    }
+
     const bills = await Bill.find(filter)
       .sort({ billedAt: -1 })
-      .limit(Math.min(Number(limit) || 100, 500));
+      .limit(safeLimit);
 
     res.json({ success: true, data: bills });
   } catch (err) {

@@ -1,40 +1,24 @@
-import { useRef, useState } from 'react';
-import { Printer, Download, Copy, Check, ArrowRight, X, Inbox } from 'lucide-react';
+import { useRef } from 'react';
+import { Printer, ArrowRight, X } from 'lucide-react';
 import {
   BAKERY_INFO,
   formatDateTime,
 } from '../utils/formatters';
 import {
   THERMAL_RECEIPT_CSS,
-  buildDotMatrixReceiptText,
-  downloadDotMatrixTextFile,
   moneyNum,
   printThermalReceipt,
 } from '../utils/dotMatrixPrint';
 import { autoKickCashDrawer } from '../utils/cashDrawer';
-import CashDrawerModal from './CashDrawerModal';
 
 export default function DotMatrixReceiptModal({ bill, onClose }) {
-  const [copied, setCopied] = useState(false);
-  const [drawerModalOpen, setDrawerModalOpen] = useState(false);
   const receiptRef = useRef(null);
 
   if (!bill) return null;
 
-  const rawReceiptText = buildDotMatrixReceiptText(bill, { includeFooter: true });
   const hasDiscount = Number(bill.discountAmount) > 0;
   const cashPaid = Number(bill.cashReceived) > 0 ? Number(bill.cashReceived) : Number(bill.netTotal) || 0;
   const balanceAmount = Number(bill.balance) || 0;
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(rawReceiptText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Fallback ignored
-    }
-  };
 
   const handlePrint = () => {
     autoKickCashDrawer(bill?._id || bill?.invoiceNumber);
@@ -60,7 +44,7 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
       <div
         className="card receipt-modal-card"
         style={{
-          maxWidth: '520px',
+          maxWidth: '500px',
           width: '100%',
           maxHeight: '92vh',
           display: 'flex',
@@ -69,26 +53,37 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header Controls */}
+        {/* Clean Header */}
         <div
           className="no-print"
           style={{
+            flexShrink: 0,
             padding: '14px 18px',
             borderBottom: '1px solid var(--border)',
             backgroundColor: 'var(--linen-light)',
             display: 'flex',
-            alignItems: 'flex-start',
+            alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '10px',
+            gap: '12px',
           }}
         >
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', lineHeight: 1.25 }}>
-              Bill Receipt Preview — {bill.invoiceNumber}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', minWidth: 0 }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.1rem',
+                lineHeight: 1.2,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Bill Receipt Preview
             </h2>
-            <div style={{ fontSize: '0.78rem', color: 'var(--espresso-muted)', marginTop: '2px' }}>
-              High-contrast 80mm thermal receipt formatted for Xprinter XP-80T
-            </div>
+            <span
+              className="badge badge-burgundy"
+              style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', whiteSpace: 'nowrap' }}
+            >
+              {bill.invoiceNumber}
+            </span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
@@ -107,90 +102,13 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
           </div>
         </div>
 
-        {/* Paper Format Toolbar */}
-        <div
-          className="no-print"
-          style={{
-            padding: '10px 18px',
-            borderBottom: '1px solid var(--border)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '10px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>Paper Width:</span>
-            <span
-              className="btn-primary"
-              style={{ padding: '6px 12px', fontSize: '0.8rem', cursor: 'default' }}
-            >
-              80mm Thermal Roll
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ padding: '7px 10px', fontSize: '0.8rem' }}
-              onClick={() => setDrawerModalOpen(true)}
-              title="Configure / Test Cash Drawer"
-            >
-              <Inbox size={14} />
-              Drawer
-            </button>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ padding: '7px 12px', fontSize: '0.82rem' }}
-              onClick={handleCopy}
-            >
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-              {copied ? 'Copied' : 'Copy Raw'}
-            </button>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ padding: '7px 12px', fontSize: '0.82rem' }}
-              onClick={() => downloadDotMatrixTextFile(bill)}
-            >
-              <Download size={14} />
-              .TXT
-            </button>
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ padding: '7px 14px', fontSize: '0.84rem' }}
-              onClick={handlePrint}
-            >
-              <Printer size={15} />
-              Print Bill
-            </button>
-          </div>
-        </div>
-
-        {/* Xprinter XP-80T Driver Tip */}
-        <div
-          className="no-print"
-          style={{
-            padding: '7px 18px',
-            backgroundColor: '#FEF3C7',
-            borderBottom: '1px solid var(--border)',
-            fontSize: '0.75rem',
-            color: '#92400E',
-            fontWeight: 600,
-          }}
-        >
-          XP-80T Print Tip: Under Chrome <strong>More settings</strong>, select Paper size <strong>80(72.1) x 297 mm</strong> (not 3276 mm) and Margins: <strong>None</strong>.
-        </div>
-
         {/* Printable 80mm High-Contrast Thermal Receipt Area */}
         <div
           className="receipt-scroll-area"
           style={{
-            padding: '20px',
+            flex: 1,
+            minHeight: 0,
+            padding: '18px',
             overflowY: 'auto',
             backgroundColor: 'var(--ivory)',
           }}
@@ -323,13 +241,38 @@ export default function DotMatrixReceiptModal({ bill, onClose }) {
                   <div>Thank You for Visiting Inkaran Bakery!</div>
                   <div>Freshly Baked Daily - Come Again!</div>
                 </div>
-                <div className="receipt-powered-by">POWERED BY AVENTRIX SOLUTIONS</div>
+                <hr className="receipt-powered-hr" />
+                <div className="receipt-powered-by">
+                  <span className="receipt-powered-label">POWERED BY</span>{' '}
+                  <span className="receipt-powered-brand">AVENTRIX SOLUTIONS</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Footer Print Action */}
+        <div
+          className="no-print"
+          style={{
+            flexShrink: 0,
+            padding: '12px 18px',
+            borderTop: '1px solid var(--border)',
+            backgroundColor: 'var(--surface)',
+            display: 'flex',
+          }}
+        >
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ width: '100%' }}
+            onClick={handlePrint}
+          >
+            <Printer size={16} />
+            Print Bill
+          </button>
+        </div>
       </div>
-      <CashDrawerModal isOpen={drawerModalOpen} onClose={() => setDrawerModalOpen(false)} />
     </div>
   );
 }

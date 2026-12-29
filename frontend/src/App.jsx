@@ -17,6 +17,7 @@ const PAGE_TITLE_KEYS = {
   bills: { title: 'billsTitle', subtitle: 'billsSubtitle' },
   products: { title: 'productsTitle', subtitle: 'productsSubtitle' },
   account: { title: 'accountTitle', subtitle: 'accountSubtitle' },
+  cashierAccount: { title: 'cashierAccountTitle', subtitle: 'cashierAccountSubtitle' },
 };
 
 export default function App() {
@@ -78,7 +79,8 @@ export default function App() {
   }
 
   const safePage = !isAdmin && activePage === 'reports' ? 'pos' : activePage;
-  const metaKeys = PAGE_TITLE_KEYS[safePage] || PAGE_TITLE_KEYS.pos;
+  const metaKeyName = safePage === 'account' && !isAdmin ? 'cashierAccount' : safePage;
+  const metaKeys = PAGE_TITLE_KEYS[metaKeyName] || PAGE_TITLE_KEYS.pos;
   const meta = {
     title: t(metaKeys.title),
     subtitle: t(metaKeys.subtitle),

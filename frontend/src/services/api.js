@@ -91,6 +91,59 @@ export const api = {
     const qs = new URLSearchParams(params).toString();
     return request(`/bills${qs ? `?${qs}` : ''}`);
   },
+  getBillsPaginated: async (params = {}) => {
+    const auth = getStoredAuth();
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(auth?.token ? { Authorization: `Bearer ${auth.token}` } : {}),
+    };
+    const fetchBillsJson = async (queryParams) => {
+      const qs = new URLSearchParams(queryParams).toString();
+      const response = await fetch(`${API_BASE}/bills${qs ? `?${qs}` : ''}`, {
+        headers,
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        clearStoredAuth();
+        window.dispatchEvent(new Event('inkaran-auth-expired'));
+      }
+      if (!response.ok || payload.success === false) {
+        throw new Error(payload.message || `Request failed with status ${response.status}`);
+      }
+      return payload;
+    };
+
+    const page = Math.max(parseInt(params.page, 10) || 1, 1);
+    const limit = Math.max(parseInt(params.limit, 10) || 15, 1);
+    const payload = await fetchBillsJson({ ...params, page, limit });
+
+    // Server supports pagination
+    if (payload.pagination) {
+      return {
+        data: Array.isArray(payload.data) ? payload.data : [],
+        pagination: payload.pagination,
+      };
+    }
+
+    // Fallback if running backend hasn't been restarted with `page` support yet
+    const { page: _ignoredPage, ...filterParams } = params;
+    const allPayload = await fetchBillsJson({ ...filterParams, limit: 500 });
+    const allBills = Array.isArray(allPayload.data) ? allPayload.data : [];
+    const total = allBills.length;
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const safePage = Math.min(page, totalPages);
+    const start = (safePage - 1) * limit;
+
+    return {
+      data: allBills.slice(start, start + limit),
+      pagination: {
+        page: safePage,
+        limit,
+        total,
+        totalPages,
+      },
+    };
+  },
   createBill: (body) =>
     request('/bills', { method: 'POST', body: JSON.stringify(body) }),
 

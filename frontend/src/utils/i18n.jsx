@@ -13,36 +13,35 @@ const TRANSLATIONS = {
   refresh: { en: 'Refresh', ta: 'புதுப்பி' },
 
   // Page Titles & Subtitles
-  posTitle: { en: 'POS Billing Counter', ta: 'POS விற்பனை கருமபீடம்' },
+  posTitle: { en: 'POS Billing', ta: 'POS பில்லிங்' },
   posSubtitle: {
-    en: 'Select bakery items with photos and print directly on dot-matrix printer',
-    ta: 'பொருட்களைத் தேர்ந்தெடுத்து டாட்-மேட்ரிக்ஸ் அச்சுப்பொறியில் பில் அச்சிடவும்',
+    en: 'Select items, calculate balance, and print receipts on dot-matrix printer',
+    ta: 'பொருட்களைத் தேர்ந்தெடுத்து, மீதியைக் கணக்கிட்டு டாட்-மேட்ரிக்ஸ் அச்சுப்பொறியில் பில் அச்சிடவும்',
   },
-  reportsTitle: {
-    en: 'Sales Reports — Day · Month · Year',
-    ta: 'விற்பனை அறிக்கை — நாள் · மாதம் · ஆண்டு',
-  },
+  reportsTitle: { en: 'Sales Reports', ta: 'விற்பனை அறிக்கைகள்' },
   reportsSubtitle: {
-    en: 'Track daily, monthly, and yearly revenue, top items, and bills',
-    ta: 'தினசரி, மாதாந்திர மற்றும் வருடாந்திர வருமானம், பொருட்கள் மற்றும் பில்களைப் பார்க்கவும்',
+    en: 'Daily, monthly, and yearly revenue, top items, and bill breakdowns',
+    ta: 'நாள், மாதம் மற்றும் ஆண்டு வாரியான வருமானம், அதிகம் விற்ற பொருட்கள் மற்றும் பில் விபரங்கள்',
   },
-  billsTitle: { en: 'Customer Bill History', ta: 'வாடிக்கையாளர் பில் வரலாறு' },
+  billsTitle: { en: 'Bill History', ta: 'பில் வரலாறு' },
   billsSubtitle: {
-    en: 'Search past invoices and reprint on dot-matrix printer anytime',
-    ta: 'பழைய பில்களைத் தேடி எப்போது வேண்டுமானாலும் மறுஅச்சு செய்யவும்',
+    en: 'Search past customer bills and reprint receipts anytime',
+    ta: 'பழைய வாடிக்கையாளர் பில்களைத் தேடி எப்போது வேண்டுமானாலும் மறுஅச்சு செய்யவும்',
   },
-  productsTitle: {
-    en: 'Bakery Menu, Photos & Prices',
-    ta: 'வெதுப்பக பொருட்கள், படங்கள் & விலைகள்',
-  },
+  productsTitle: { en: 'Bakery Menu & Prices', ta: 'வெதுப்பக பொருட்கள் & விலைகள்' },
   productsSubtitle: {
-    en: 'Only Admin can change prices or add/delete items',
-    ta: 'நிர்வாகி மட்டுமே விலைகளை மாற்ற அல்லது பொருட்களைச் சேர்க்க/நீக்க முடியும்',
+    en: 'Manage bakery items, photos, and pricing (Admin only for edits)',
+    ta: 'வெதுப்பக பொருட்கள், படங்கள் மற்றும் விலைகளை நிர்வகிக்கவும் (மாற்றம் நிர்வாகி மட்டும்)',
   },
-  accountTitle: { en: 'Cashier Counter Summary', ta: 'காசாளர் கருமபீட சுருக்கம்' },
+  accountTitle: { en: 'Account Summary', ta: 'கணக்கு சுருக்கம்' },
   accountSubtitle: {
-    en: 'View today’s billed summary and counter bills',
+    en: "View today's billed summary and counter bills",
     ta: 'இன்றைய பில் சுருக்கம் மற்றும் கருமபீட பில்களைப் பார்க்கவும்',
+  },
+  cashierAccountTitle: { en: 'Cashier Summary', ta: 'காசாளர் சுருக்கம்' },
+  cashierAccountSubtitle: {
+    en: "View your today's billed summary and counter bills",
+    ta: 'உங்கள் இன்றைய பில் சுருக்கம் மற்றும் கருமபீட பில்களைப் பார்க்கவும்',
   },
 
   // Sidebar

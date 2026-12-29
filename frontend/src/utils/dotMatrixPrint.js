@@ -284,12 +284,28 @@ export const THERMAL_RECEIPT_CSS = `
     font-weight: 800;
     line-height: 1.4;
   }
+  .receipt-powered-hr {
+    border: none;
+    border-top: 1.5px dashed #000000;
+    margin: 7px 0 6px;
+  }
   .receipt-powered-by {
     text-align: center;
+    white-space: nowrap;
+    line-height: 1.3;
+    padding-bottom: 2px;
+  }
+  .receipt-powered-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .receipt-powered-brand {
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 0.05em;
-    margin-top: 6px;
+    text-transform: uppercase;
   }
 `;
 
@@ -303,7 +319,7 @@ export function estimateReceiptHeightMm(bill) {
   }
   const extraPhoneMm = bill?.customerPhone ? 6 : 0;
   const discountMm = Number(bill?.discountAmount) > 0 ? 11 : 0;
-  return Math.max(148, Math.ceil(132 + itemMm + extraPhoneMm + discountMm));
+  return Math.max(152, Math.ceil(136 + itemMm + extraPhoneMm + discountMm));
 }
 
 function escapeHtml(str) {
